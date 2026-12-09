@@ -1,4 +1,4 @@
-import { Canvas, useFrame, useLoader } from '@react-three/fiber'
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import SolarSystem from './SolarSystem'
@@ -32,6 +32,21 @@ const DEFAULT_HIDDEN_BODIES = [
 ];
 
 const YEAR_SECONDS = 31536000; // the Orbital Speed slider's maximum (1 yr/sec)
+
+// On a phone the Milky Way object panel is a bottom sheet over the lower half of the canvas,
+// so shift the camera's view window to centre the selected object's model in the top half
+// (setViewOffset keeps the projection, and with it picking and <Html> labels, consistent).
+const PHONE_QUERY = '(max-width: 768px)'
+function PhoneSheetViewShift({ active }: { active: boolean }) {
+  const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
+  const { width, height } = useThree((s) => s.size)
+  useEffect(() => {
+    if (!active || !window.matchMedia(PHONE_QUERY).matches) return
+    camera.setViewOffset(width, height, 0, height * 0.25, width, height)
+    return () => camera.clearViewOffset()
+  }, [active, camera, width, height])
+  return null
+}
 
 function StarMapBackground({ visible }: { visible: boolean }) {
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
@@ -306,6 +321,7 @@ export function UniverseCanvas({ focus, focusedPlanet, setFocus }: UniverseCanva
             persistent Canvas/WebGL context as the planetary scene (rather than a separate
             <Canvas>) since mounting a second Canvas here caused WebGL context loss. */}
         {focus === 'cosmic' && <GalaxyField />}
+        <PhoneSheetViewShift active={focus === 'milkyway' && !!selectedMwObject} />
         {focus === 'milkyway' && <MilkyWayField orbitControlsRef={orbitControlsRef} hiddenKinds={hiddenMilkyWayKinds}
           selected={selectedMwObject} onSelect={setSelectedMwObject} onPlan={setMwModelPlan} />}
         <ScaleTransitions

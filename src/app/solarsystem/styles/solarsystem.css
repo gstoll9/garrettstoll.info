@@ -404,7 +404,8 @@
 .solarPage .helio-card {
   position: absolute;
   top: calc(100% + 6px);
-  padding: 0.45rem 0.65rem 0.5rem;
+  padding: 0.45rem 1.6rem 0.5rem 0.65rem;
+  pointer-events: auto;
   border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--helio-color) 45%, transparent);
   border-top: 2px solid var(--helio-color);
@@ -420,6 +421,27 @@
 /* open inward, toward the middle of the screen, so a tag near the edge isn't clipped */
 .solarPage .helio-tag--right .helio-card { right: 0; }
 .solarPage .helio-tag--left .helio-card { left: 0; }
+
+.solarPage .helio-card-close {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: rgba(226, 232, 244, 0.7);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.solarPage .helio-card-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
 
 .solarPage .helio-card-blurb {
   margin-bottom: 0.2rem;
@@ -871,4 +893,25 @@
   color: rgba(214, 226, 245, 0.72);
   font-size: 9.5px;
   font-variant-numeric: tabular-nums;
+}
+
+/* on a phone the object panel is a bottom sheet over the lower half of the canvas; the
+   model is centred in the top half (PhoneSheetViewShift in UniverseCanvas.tsx) */
+@media (max-width: 768px) {
+  .solarPage .mw-object-panel {
+    top: 50%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    border-radius: 18px 18px 0 0;
+    border-bottom: none;
+    background: rgba(4, 8, 14, 0.72);
+    backdrop-filter: blur(12px);
+  }
+
+  .solarPage .mw-object-figure img {
+    max-height: 120px;
+    object-fit: contain;
+  }
 }

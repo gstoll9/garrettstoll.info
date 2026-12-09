@@ -225,6 +225,7 @@ function Boundary({ kind, color, simplified, showLabel }: { kind: keyof typeof P
                 </button>
                 {open && (
                   <div className="helio-card">
+                    <button type="button" className="helio-card-close" onClick={() => setOpen(false)} aria-label="Close">×</button>
                     <div className="helio-card-blurb">{blurb}</div>
                     {crossings.map((c) => (
                       <div key={c.probe} className="helio-card-row">
